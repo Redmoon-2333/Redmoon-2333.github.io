@@ -29,9 +29,11 @@ DeepSeek 的技术演进可以从三个问题读起：推理时要留下多少�
 标准多头注意力（MHA）让每个头各存一组 K 和 V。MQA 把多头的 K/V 变成一份，GQA 让若干头共享一组。DeepSeek-V2 的 [MLA](https://arxiv.org/abs/2405.04434) 走另一条路：每个位置先压成潜向量，K 和 V 都由这份向量生成，各头保留各自的投影。
 
 $$
-c_t=W_Dh_t,\quad
-k_{t,i}=W_{K,i}c_t,\quad
-v_{t,i}=W_{V,i}c_t .
+\begin{aligned}
+c_t &= W_Dh_t,\\
+k_{t,i} &= W_{K,i}c_t,\\
+v_{t,i} &= W_{V,i}c_t .
+\end{aligned}
 $$
 
 这不必在每次解码时把历史潜向量全部展开。对内容部分，$q_i^\top W_{K,i}c_t=(W_{K,i}^{\top}q_i)^\top c_t$，所以可以变换当前查询一次，再与历史潜向量打分。Value 也能先在潜空间做加权求和，再投影出去。**把逐历史位置的展开移出读取路径，低秩表示才真正减少了解码时搬运的数据。**
