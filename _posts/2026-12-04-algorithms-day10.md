@@ -117,9 +117,9 @@ DFS 的邻接表遍历时间同样是 $O(n+m)$，颜色、时间戳和递归栈�
 
 ## 五、课堂手写笔记
 
-[![课堂手写笔记：图的连通性、BFS 分层、DFS 时间戳和无向图判环](/assets/img/algorithms-day10/handwritten.png)](/assets/img/algorithms-day10/handwritten.png)
+[![课堂手写笔记增强版：连通性辨析、BFS 完整队列和最短路、DFS 时间戳和判环证明](/assets/img/algorithms-day10/handwritten-expanded.png)](/assets/img/algorithms-day10/handwritten-expanded.png)
 
-[查看原图](/assets/img/algorithms-day10/handwritten.png)。图里是课件与课堂记录中的六个知识点，下面两题单独解答。
+[查看原图](/assets/img/algorithms-day10/handwritten-expanded.png)。先手算每次出队后的状态，再用黑白分界和逐层归纳解释 BFS 为什么找得全、走得短。DFS 部分把时间区间与无向简单图判环的双向证明放在一起。
 
 ## 六、课后作业与解答
 
