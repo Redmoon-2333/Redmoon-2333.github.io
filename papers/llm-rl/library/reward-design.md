@@ -15,13 +15,13 @@ reading_next:
   url: /papers/llm-rl/library/frozen-controllers/
 ---
 
-把语言模型放在裁判或奖励设计者的位置，观察下层策略用这些评分能学到什么。
+语言模型可以直接给一条轨迹评分，也可以写出以后反复使用的奖励程序。下层策略根据分数学习，最后用任务结果评价学到的行为。
 
 [返回 P9 文献导航](/2026/11/23/llm-rl-p9-reading-index/)。从 [E3 的双开关任务](/2026/11/23/llm-rl-e3-reward/) 入手，先看程序是否可执行，再和手写规则比较最终成功率。
 
 ## LLM / VLM 辅助奖励设计（21项）
 
-把奖励沿着「谁提供证据、谁生成分数、谁按分数学习」追下去。读 [GARDEN（U040）](https://arxiv.org/abs/2610.37926v1) 时，找出奖励程序冻结的时点，再核对未见场景用什么指标评价策略。读 [CoRe（U002）](https://proceedings.mlr.press/v306/ni26d.html) 时，分开记录显式规则与视频偏好学出的奖励，看看它们怎样合到训练里。评估放在策略行为上，就能比较不同形式的奖励到底教会了什么。
+[GARDEN（U040）](https://arxiv.org/abs/2610.37926v1) 先让模型查看训练记录和行为证据，再生成并冻结奖励程序。读结果时，接着找论文用什么指标评价未见场景里的策略。[CoRe（U002）](https://proceedings.mlr.press/v306/ni26d.html) 提供另一种做法：保留显式规则，再加入根据视频偏好学出的奖励。两种分数怎样合并，可以沿着同一条训练样本来读。
 
 - `U002 / 2026` [CoRe: Combined Rewards with Vision-Language Model Feedback for Preference-Aligned Reinforcement Learning](https://proceedings.mlr.press/v306/ni26d.html)<br />
   用 VLM 反馈组合显式形式奖励与从视频偏好中学习的残差奖励。

@@ -134,7 +134,7 @@ $$
 
 ![同一个字段的四种写法：逐步替换、列表追加、显式覆盖和按消息 ID 更新](/assets/img/day4-reducer-examples.svg)
 
-- **默认覆盖语义（无 Annotated）**：对先后到达的单次更新，新值覆盖旧值。同一个超步里有两个任务同时写普通字段时，框架会报并发更新错误，而不是选一个“最后完成”的值。
+- **默认覆盖语义（无 Annotated）**：对先后到达的单次更新，新值覆盖旧值。同一超步中，两个任务同时写入没有 reducer 的普通字段会触发并发更新错误。
 - **列表追加归约（`operator.add`）**：`lambda old, new: old + new`，适合收集各节点执行日志或分布式子任务结果。
 - **消息专用归约（`add_messages`）**：针对对话消息设计的智能 Reducer，具备按 `message.id` 覆盖更新、无 ID 追加以及特殊删除标记识别功能。
 
@@ -235,7 +235,7 @@ builder.add_conditional_edges(
 
 ### 2.2 延迟节点（`defer=True`）
 
-`defer=True` 让已经被触发的节点等普通任务跑完再上场。设主线是 `START → first → second`，另有 `START → audit`。`audit` 虽然从起点就能触发，实跑顺序仍是 `first、second、audit`；它会等跨超步的 `second`，不是只等同一轮的 `first`。如果图走在循环中，循环仍需要自己的结束条件。
+`defer=True` 让已触发的节点等普通任务完成后再运行。设主线为 `START → first → second`，同时有 `START → audit`。实跑顺序是 `first、second、audit`：`audit` 从起点触发，等到跨超步的 `second` 完成才运行。如果图中有循环，循环仍需要自己的结束条件。
 
 ```python
 builder.add_node("audit_node", audit_node, defer=True)

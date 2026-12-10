@@ -15,13 +15,13 @@ reading_next:
   url: /papers/llm-rl/library/surveys-and-benchmarks/
 ---
 
-把语言模型当成可调用的帮手。一个小策略可以学习何时检索、复核、发消息或换技能。
+一个小型控制器可以学会何时调用冻结的语言模型，何时检索、复核、发消息或切换技能。读这些方法时，先确定控制器每次可以选什么，再看它用什么反馈学习。
 
-[返回 P9 文献导航](/2026/11/23/llm-rl-p9-reading-index/)。先用 [P1](/2026/11/23/llm-rl-p1-learning-object/) 找优化器里真正被更新的参数，再用 [E4](/2026/11/23/llm-rl-e4-routing/) 比较不同调用决策的成本。
+[返回 P9 文献导航](/2026/11/23/llm-rl-p9-reading-index/)。[P1](/2026/11/23/llm-rl-p1-learning-object/) 用选桥区分控制器和执行模型；[E4](/2026/11/23/llm-rl-e4-routing/) 比较不同调用方式的成本。
 
 ## 小控制器编排冻结 LLM（13项）
 
-先画一条调用链，在发生参数更新的地方作记号。读 [RL-Focal（U010）](https://proceedings.mlr.press/v306/tekin26a.html) 时，分别跟踪「挑哪几个模型」和「收到回答后怎么融合」；换到 [Privacy-R1（U028）](https://aclanthology.org/2026.acl-long.2130/)，看决策单位怎样变成一段文本，比较本地与远端分派的任务效用和隐私代价。两个方案都有路由，比较时先说明各自发出去的是什么。
+[RL-Focal（U010）](https://proceedings.mlr.press/v306/tekin26a.html) 分两次决策：先选模型，再融合返回的答案。[Privacy-R1（U028）](https://aclanthology.org/2026.acl-long.2130/) 选择的是哪段文本留在本地、哪段交给远端模型。前一篇可以跟着一份请求看它分给谁，后一篇可以跟着一段文本看外发后怎样比较任务效果和隐私代价。
 
 - `U010 / 2026` [Dynamic Optimizations of LLM Ensembles with Two-Stage Reinforcement Learning Agents](https://proceedings.mlr.press/v306/tekin26a.html)<br />
   RL-Focal 将模型子集选择与回答融合分为两个 RL 决策阶段，并考虑错误多样性。
@@ -52,7 +52,7 @@ reading_next:
 
 ## 先验、信用与层次控制（22项）
 
-先验给出推荐动作，分层控制将目标拆给不同策略；比较时看各层能见哪些信息。
+语言模型可以在训练起步时给出动作建议，也可以在任务执行中给低层策略分派目标。看一条指令发出时上层能见什么，再看低层执行时还要读取哪些信息。
 
 - `U055 / 2026` [Anticipating the Consequences of Curriculum Decisions with Large Language Models](https://arxiv.org/abs/2610.04604v1)<br />
   将学习进度与 LLM 对下游收益和可学习性的估计结合，指导课程选择。

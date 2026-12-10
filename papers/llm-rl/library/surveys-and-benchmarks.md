@@ -12,13 +12,13 @@ reading_prev:
   url: /papers/llm-rl/library/frozen-controllers/
 ---
 
-已经有研究问题时，用综述定位方法类别，用基准确认观测、动作和评分是否适合自己的问题。
+研究智能体怎样分享信息，可以先用综述找到相近的通信方法，再用基准确认：各角色看到什么，可以发什么消息，任务怎样计分。
 
 [返回 P9 文献导航](/2026/11/23/llm-rl-p9-reading-index/)。可以从 [E1 的实验地图](/2026/11/23/llm-rl-e1-experiment-map/) 起步，区分数据复算、冻结推理、策略训练和待运行协议。
 
 ## 直接 LLM＋RL 的综述与基准（2项）
 
-要选多轮训练基准，先打开 [LMRL Gym（U026）](https://proceedings.mlr.press/v267/abdulhai25a.html)，挑一个环境，写下模型每轮看到什么、可以做什么、什么时候得分。要找可比的通信方法，从 [Five Ws 综述（U054）](https://arxiv.org/abs/2602.11583v1) 按消息的发送者、接收者和时机筛选，再回到原论文核对任务。综述帮你选方法，基准帮你判断能不能测到要问的行为。
+选多轮训练环境时，可以从 [LMRL Gym（U026）](https://proceedings.mlr.press/v267/abdulhai25a.html) 里挑一个任务，跟一遍初始状态到得分的过程。如果关心哪个角色该在什么时点发消息，再用 [Five Ws 综述（U054）](https://arxiv.org/abs/2602.11583v1) 找相近的工作，并回到原论文对照各自的任务设置。
 
 - `U146 / 2026` [A Survey on Reinforcement Learning Optimization Methods for Multi-Agent Collaboration of Large Language Models](https://doi.org/10.54254/2755-2721/2026.36623)<br />
   按个体奖励微调、联合奖励微调和推理期交互三类组织多语言模型协作研究。
@@ -27,7 +27,7 @@ reading_prev:
 
 ## LLM 与 MARL 交叉综述（5项）
 
-查找同类论文时，用通信、协作训练与任务类型做筛选。
+研究通信协议时，从发送者、接收者和消息内容找同类工作；研究分层策略时，则按任务类型和模型负责的动作比较。
 
 - `U054 / 2026` [The Five Ws of Multi-Agent Communication: Who Talks to Whom, When, What, and Why -- A Survey from MARL to Emergent Language and LLMs](https://arxiv.org/abs/2602.11583v1)<br />
   以通信的对象、内容、时机和目的连接传统 MARL、涌现语言及 LLM 团队研究。

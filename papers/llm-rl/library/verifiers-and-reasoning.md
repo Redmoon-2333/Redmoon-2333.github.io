@@ -15,13 +15,13 @@ reading_next:
   url: /papers/llm-rl/library/memory-and-credit/
 ---
 
-从训练判分器可能错奖哪些答案读起，再看推理训练怎样利用这些分数。
+同一个答案能通过训练用例，却在留出用例上出错。前一组论文研究这种错判怎样进入奖励，后一组研究模型怎样用评分、反馈和采样来改进推理。
 
-[返回 P9 文献导航](/2026/11/23/llm-rl-p9-reading-index/)。先读 [P4](/2026/11/23/llm-rl-p4-verifier/) 的判分反例。论文 L10 拆开训练分与真实分，L09 检查同一错误跨题复用时会怎样。
+[返回 P9 文献导航](/2026/11/23/llm-rl-p9-reading-index/)。想先手算一遍判分结果，从 [P4 的求最大值示例](/2026/11/23/llm-rl-p4-verifier/) 开始。
 
 ## 不完美验证器与 RLVR（8项）
 
-先读 [L10：代理分与精确分](https://arxiv.org/html/2611.21538v1)，挑一个模型回答，跟踪两套评分规则分别接受了什么。再读 [L09：错误能否跨题复用](https://arxiv.org/abs/2611.13218v1)，把「单题怎样判错」和「多少道题接受同一种错答」记成两列。前一篇提供精确参照，后一篇改变错答的共享范围；对照实验时，两列不要混成同一个误判率。
+在 [L10：代理分与精确分](https://arxiv.org/html/2611.21538v1) 中，挑一个回答，对照代理评分和精确评分分别接受了哪些理由。再读 [L09：错误能否跨题复用](https://arxiv.org/abs/2611.13218v1)，看同一个错答能通过多少道题。前一篇从一道题里的两套判分规则入手，后一篇改变错答的共享范围，追踪训练结果。
 
 - `L09 / 2026` [Wrong the Same Way: Cross-Prompt Sharing Both Suppresses and Amplifies Reward Hacking in RLVR](https://arxiv.org/abs/2611.13218v1)<br />
   共享参数对跨题错误接受的抑制与放大；可控小模型机制，详见 P4/P5。
@@ -42,7 +42,7 @@ reading_next:
 
 ## 推理 RL、测试时学习与自博弈（24项）
 
-分清训练时更新参数和推理时多采样，再看任务奖励由谁计算。
+读到测试时投票，可以先看票数如何使用：直接选多数答案是一种推理方法，把票数用于算损失和更新参数则是训练方法。下面的工作用自一致、裁判、程序检查等不同方式提供反馈。
 
 - `L22 / 2026` [When Does Exploration Prevent Collapse? Three Regimes and the Path of the Reward in Self-Consistency Training](https://arxiv.org/abs/2611.01307)<br />
   自一致奖励下探索与坍缩的动力学；归一化前后放探索有不同效果。

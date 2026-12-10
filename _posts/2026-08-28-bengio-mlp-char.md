@@ -83,7 +83,8 @@ bigram 只记住当前字符，读到 `...em` 和 `...am` 时都从 `m` 的一�
 
 每个词先有一个编号，再用编号从 `C` 取一行。例如 `the` 可能被表示成 `[0.2, -1.1, …, 0.5]`。网络用这些数字算预测；同一份预测损失沿计算图传回来，分别更新预测网络和查表时用到的行。词向量的数字因此受到下一个词的训练信号，而不是事先固定的编码。
 
-## 3. 为什么能泛化：一个训练句照亮指数个邻居
+## 3. 词向量怎样在相似上下文之间共享信息
+{: id="3-为什么能泛化一个训练句照亮指数个邻居"}
 
 > **原文关键内容**：if we knew that dog and cat played similar roles ... we could naturally generalize from "The cat is walking in the bedroom" to "A dog was running in a room" and many other combinations ... because the probability function is a smooth function of these feature values, a small change in the features will induce a small change in the probability.
 

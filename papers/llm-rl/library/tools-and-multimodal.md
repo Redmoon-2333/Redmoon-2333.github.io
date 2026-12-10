@@ -15,13 +15,13 @@ reading_next:
   url: /papers/llm-rl/library/reward-design/
 ---
 
-查询、工具结果和图像都能进入对话。先分清哪些内容由模型生成、哪些只是它读到的观察。
+模型发出查询，工具返回证据，模型再根据证据行动。先分清哪些内容是模型做出的选择、哪些是它收到的观察，就能看懂下面的论文把奖励给了哪一步。
 
 [返回 P9 文献导航](/2026/11/23/llm-rl-p9-reading-index/)。从 [P8](/2026/11/23/llm-rl-p8-agent-routes/) 的 Search-R1 例子入手，再看各篇是改了工具动作、增加过程反馈，还是换了输入模态。
 
 ## 工具、检索与多轮 Agent（25项）
 
-从 [Search-R1（U076）](https://arxiv.org/abs/2503.09516v5) 的一条轨迹里圈出模型写的查询、搜索引擎返回的文字和模型的最终答案，再看训练时为什么要屏蔽返回的词元。换到 [ToolRL（U078）](https://arxiv.org/abs/2504.13958v1)，把注意力移到奖励：策略选了哪个工具、传了什么参数，评分分别在哪里检查？记录结果时，也写上调用预算，才知道分数变化是在什么开销下得到的。
+在 [Search-R1（U076）](https://arxiv.org/abs/2503.09516v5) 的一条轨迹中，模型生成查询和答案，检索结果留在上下文供它阅读。算策略损失时，掩码会排除检索结果本身。读 [ToolRL（U078）](https://arxiv.org/abs/2504.13958v1) 时，把「选对工具」和「传对参数」的检查分开记。比较结果时再记下调用预算，便于区分调用更多和每次调用做得更好。
 
 - `U006 / 2026` [D-CORE: Incentivizing Task Decomposition in Large Reasoning Models for Complex Tool Use](https://proceedings.mlr.press/v306/xu26bn.html)<br />
   D-CORE 先通过自蒸馏强化子任务分解，再用多样性相关 RL 改善复杂工具推理。
@@ -76,7 +76,7 @@ reading_next:
 
 ## 过程反馈、安全与多模态（14项）
 
-过程分数可以来自规则、语言裁判或视觉输入。先看它能验证哪个步骤。
+多轮任务可以在中间步骤评分。读这些论文时，先找出规则、语言裁判或视觉输入分别能检查哪一步，以及检查结果交给哪个角色使用。
 
 - `U069 / 2026` [Verifiable Process Rewards for Agentic Reasoning](https://arxiv.org/abs/2605.10325v3)<br />
   把搜索、约束或后验 oracle 转为动作级过程验证器，缓解长程任务的稀疏反馈。

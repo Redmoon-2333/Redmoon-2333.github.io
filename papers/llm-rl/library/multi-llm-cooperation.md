@@ -15,13 +15,13 @@ reading_next:
   url: /papers/llm-rl/library/tools-and-multimodal/
 ---
 
-同一局有多个语言角色时，团队分数怎样交给每位成员，成员更新后又怎样继续一起采样？
+几个模型共同完成一次任务，每个模型看到的消息和拿到的训练反馈可能不同。这组论文从队友评分、角色分工和重新采样等角度，研究这些模型怎样一起学习。
 
-[返回 P9 文献导航](/2026/11/23/llm-rl-p9-reading-index/)。先用 [P3](/2026/11/23/llm-rl-p3-credit-assignment/) 的选桥例子分清联合结果和个体反馈。选论文时找两个字段：谁给反馈，谁的参数会变。
+[返回 P9 文献导航](/2026/11/23/llm-rl-p9-reading-index/)。先用 [P3 的选桥示例](/2026/11/23/llm-rl-p3-credit-assignment/) 看团队得分怎样变成个体反馈。
 
 ## 多 LLM 协作训练（25项）
 
-把一轮互动画成「谁先答、谁能看到回答、谁给分、谁更新」四步。在 [Co-RL（U061）](https://arxiv.org/abs/2608.17253v3) 里跟着一个成员走，看看队友的输出怎样成为它的训练信号；读 [The Value of Variance（U020）](https://proceedings.mlr.press/v306/tang26n.html) 时，另记三层不确定性各在哪里测量、如何进入辩论策略的优化。同样是多个模型参加，一篇要读清队友怎样评分，另一篇要读清怎样识别并缓解辩论失灵。
+在 [Co-RL（U061）](https://arxiv.org/abs/2608.17253v3) 里先跟着一个成员，找出它何时看到队友的回答、又如何用这些回答更新自己。读 [The Value of Variance（U020）](https://proceedings.mlr.press/v306/tang26n.html) 时，再看成员内部、成员之间和最终输出的三种不确定性怎样进入辩论策略的训练。
 
 - `U020 / 2026` [The Value of Variance: Mitigating Debate Collapse in Multi-Agent Systems via Uncertainty-Driven Policy Optimization](https://proceedings.mlr.press/v306/tang26n.html)<br />
   从成员内部、成员之间和系统输出三个层次刻画不确定性，并用于策略优化。

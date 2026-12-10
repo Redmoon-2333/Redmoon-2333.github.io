@@ -15,13 +15,13 @@ reading_next:
   url: /papers/llm-rl/library/multi-llm-cooperation/
 ---
 
-模型只能带走一部分对话时，要决定保留哪些事实，还要决定哪些写入动作得到训练信号。
+对话快装满上下文时，模型可以写摘要、回查全文，或保留带来源的记录。读这些方法时，可以顺着一条事实看：它被存到哪里，下一轮怎样拿到它，任务做完后哪一步收到反馈。
 
-[返回 P9 文献导航](/2026/11/23/llm-rl-p9-reading-index/)。从 L01 的摘要与执行联合训练读起，再对照 L02 的来源记录和 L03 的事实覆写。三篇的做法见 [P6](/2026/11/23/llm-rl-p6-memory/)。
+[返回 P9 文献导航](/2026/11/23/llm-rl-p9-reading-index/)。[P6](/2026/11/23/llm-rl-p6-memory/) 用一次改签演示了怎样复核记忆。
 
 ## 长程记忆与信用（23项）
 
-给每篇画三格：旧信息放到哪里、下一轮模型实际读到什么、任务结束后哪些动作收到反馈。[CompactionRL（L01）](https://arxiv.org/abs/2607.05378v2)可从「压成一段摘要后继续执行」读起；到 [ECHO（L02）](https://arxiv.org/html/2606.31650)，顺着一条来源编号看它如何重建上下文并分配信用。最后读 [Supersede（L03）](https://arxiv.org/abs/2606.27472)：当一条事实被更新，检查笔记保留的是当前值还是旧值。
+从 [CompactionRL（L01）](https://arxiv.org/abs/2607.05378v2) 开始，看模型怎样根据自己写的摘要继续执行，以及任务反馈怎样回到写摘要的那一步。[ECHO（L02）](https://arxiv.org/html/2606.31650) 为保留的内容标记来源，可以跟着编号找到得到正信用的输出。[Supersede（L03）](https://arxiv.org/abs/2606.27472) 则用会变化的事实检验限长笔记，例如改签后能否记住新的出发日。
 
 - `L01 / 2026` [CompactionRL: Reinforcement Learning with Context Compaction for Long-Horizon Agents](https://arxiv.org/abs/2607.05378v2)<br />
   执行与摘要联合训练；PPO、Critic、跨段优势，详见 P6。

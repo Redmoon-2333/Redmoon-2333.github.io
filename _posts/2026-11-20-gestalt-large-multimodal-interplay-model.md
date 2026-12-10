@@ -11,7 +11,7 @@ excerpt: 从信息关系、交互 token 与分阶段训练出发，解析 Gestal
 
 Gestalt 为这类图文任务加入 32 个交互 token，让两种信息在网络前几层先通过中间位置交换，后几层再直接混合。论文报告的 TIIF-Bench Long 文生图得分为 78.86，比该表次高的 BAGEL 高 7.16 分；空间视觉理解与跨模态协同结果见第六节。
 
-本文对照 17 页的 [arXiv v2 技术报告](https://arxiv.org/abs/2610.00576v2)、[官方项目页](https://gewu-lab.github.io/Gestalt/)、固定版本的公开代码与模型卡，拆解其信息组织、架构、训练和评测。
+模型结构和训练结果以 17 页的 [arXiv v2 技术报告](https://arxiv.org/abs/2610.00576v2) 为主，并对照 [官方项目页](https://gewu-lab.github.io/Gestalt/)、固定版本的公开代码和模型卡。
 
 ## 一、论文与团队
 

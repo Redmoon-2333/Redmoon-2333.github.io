@@ -26,12 +26,13 @@ ok啊,上次说好的把MLP收个尾，结果还没收好，还有一个点值�
 
 ---
 
-## 1. 对账尺 `cmp()` 与"防作弊"初始化
+## 1. 用 `cmp()` 比较手算梯度和 autograd
+{: id="1-对账尺-cmp-与防作弊初始化"}
 对 19 个中间张量先调用 `retain_grad()`，再用 `loss.backward()` 留下 PyTorch 的参考梯度。比较时看三项：是否逐元素相等、是否在数值容差内、最大绝对误差是多少。初始化保留了非零的偏置和各不相同的权重；如果某路梯度碰巧是零，漏写那一路也可能蒙混过关。
 
 ## 2. 前向拆链（20 个变量）
 
-前向拆成小步，方便给每个中间量留一份参考梯度。先查 `emb` 并拼成 `embcat`，经线性层得到 `hprebn`。BatchNorm 从它算均值、中心化偏差 `bndiff` 和方差，再得到 `bnraw`；缩放和平移后是 `hpreact`，经 tanh 得到 `h`。最后一层给出 `logits`，减行最大值、取指数、除行总和，得到 `probs`；取目标列求负对数并对批次取平均，就是 `loss`。对账时先找第一个不一致的中间量，再回头查它的局部梯度。
+前向拆成小步，方便给每个中间量保留 autograd 算出的参考梯度。先查 `emb` 并拼成 `embcat`，经线性层得到 `hprebn`。BatchNorm 从它算均值、中心化偏差 `bndiff` 和方差，得到 `bnraw`；缩放和平移后是 `hpreact`，经 tanh 得到 `h`。最后一层输出 `logits`。每行减去最大值、取指数，再除以行总和，得到 `probs`。目标列的负对数在批次内取平均，就是 `loss`。有梯度算错时，沿反向传播顺序找第一个和参考结果不同的中间量，再查它的局部导数。
 
 ## 3. Exercise 1：26 个梯度
 
@@ -130,4 +131,4 @@ with torch.no_grad():
 
 ## 附 · 资料下载
 
-- [MLP的另外一项收尾——重写反向传播.ipynb](/assets/attach/day9/MLP%E7%9A%84%E5%8F%A6%E5%A4%96%E4%B8%80%E9%A1%B9%E6%94%B6%E5%B0%BE%E2%80%94%E2%80%94%E9%87%8D%E5%86%99%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD.ipynb)：本期 notebook——前 12 个 cell 为干净内核全量输出（Exercise 1 对账 26 个梯度全部 exact: True），Exercise 4 训练段代码已按 TODO 补全
+- [MLP的另外一项收尾——重写反向传播.ipynb](/assets/attach/day9/MLP%E7%9A%84%E5%8F%A6%E5%A4%96%E4%B8%80%E9%A1%B9%E6%94%B6%E5%B0%BE%E2%80%94%E2%80%94%E9%87%8D%E5%86%99%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD.ipynb)：前 12 个 cell 保存了从干净内核运行的完整输出。Exercise 1 的 26 个梯度与 autograd 完全一致（`exact: True`），Exercise 4 包含完整训练段。
