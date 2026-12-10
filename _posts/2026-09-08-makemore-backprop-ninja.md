@@ -31,7 +31,7 @@ ok啊,上次说好的把MLP收个尾，结果还没收好，还有一个点值�
 
 ## 2. 前向拆链（20 个变量）
 
-前向传播被刻意"碎片化"（chunkated）：emb → embcat → hprebn → {bnmean, bndiff → bndiff² → bnvar → bnvar_inv → bnraw} → hpreact → h → logits → {logit_maxes → norm_logits} → counts → counts_sum → counts_sum_inv → probs → logprobs → loss。
+前向拆成小步，方便给每个中间量留一份参考梯度。先查 `emb` 并拼成 `embcat`，经线性层得到 `hprebn`。BatchNorm 从它算均值、中心化偏差 `bndiff` 和方差，再得到 `bnraw`；缩放和平移后是 `hpreact`，经 tanh 得到 `h`。最后一层给出 `logits`，减行最大值、取指数、除行总和，得到 `probs`；取目标列求负对数并对批次取平均，就是 `loss`。对账时先找第一个不一致的中间量，再回头查它的局部梯度。
 
 ## 3. Exercise 1：26 个梯度
 
@@ -46,6 +46,8 @@ ok啊,上次说好的把MLP收个尾，结果还没收好，还有一个点值�
 **④ BatchNorm 链（8 个变量）**：γ/β 广播到 batch 维 → 反向对 batch 维求和；x^(-1/2) 的导数是 -0.5·x^(-3/2)；`dbndiff2 = 1/(n-1) * dbnvar`——**Bessel 校正在这里落地**；`dbndiff` 两路相加（bnraw 直连路 + 平方路）；`dhprebn` 也两路（bndiff 路 + 均值路，均值路经 sum 广播回全 batch）。
 
 **⑤ Embedding 查表**：`C[Xb]` 索引取行，同一行被 batch 内多个位置查到 → **scatter-add**：`dC[ix] += demb[k,j]`，双层 for 最直观。
+
+假设两个位置都查 `C[5]`，各自传回 `[0.2, -0.5]` 和 `[0.3, 0.5]`。`dC[5]` 从零累加，到最后是 `[0.5, 0]`。第二个分量恰好抵消，覆盖赋值却会把它错算成 `0.5`。这和偏置梯度都是共享参数的贡献求和，只是查表按编号归组，偏置对整批样本求和。
 
 **公式**：loss 对 logits 的融合梯度（Exercise 2 预告）
 

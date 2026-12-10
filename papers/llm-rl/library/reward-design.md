@@ -21,7 +21,7 @@ reading_next:
 
 ## LLM / VLM 辅助奖励设计（21项）
 
-核对奖励是程序、偏好还是数值；再读它如何接到下层策略的训练。
+把奖励沿着「谁提供证据、谁生成分数、谁按分数学习」追下去。读 [GARDEN（U040）](https://arxiv.org/abs/2610.37926v1) 时，找出奖励程序冻结的时点，再核对未见场景用什么指标评价策略。读 [CoRe（U002）](https://proceedings.mlr.press/v306/ni26d.html) 时，分开记录显式规则与视频偏好学出的奖励，看看它们怎样合到训练里。评估放在策略行为上，就能比较不同形式的奖励到底教会了什么。
 
 - `U002 / 2026` [CoRe: Combined Rewards with Vision-Language Model Feedback for Preference-Aligned Reinforcement Learning](https://proceedings.mlr.press/v306/ni26d.html)<br />
   用 VLM 反馈组合显式形式奖励与从视频偏好中学习的残差奖励。

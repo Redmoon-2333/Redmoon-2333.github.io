@@ -21,7 +21,7 @@ reading_next:
 
 ## 工具、检索与多轮 Agent（25项）
 
-把工具查询、返回内容与最终答案分开，核对预算和参与损失的动作。
+从 [Search-R1（U076）](https://arxiv.org/abs/2503.09516v5) 的一条轨迹里圈出模型写的查询、搜索引擎返回的文字和模型的最终答案，再看训练时为什么要屏蔽返回的词元。换到 [ToolRL（U078）](https://arxiv.org/abs/2504.13958v1)，把注意力移到奖励：策略选了哪个工具、传了什么参数，评分分别在哪里检查？记录结果时，也写上调用预算，才知道分数变化是在什么开销下得到的。
 
 - `U006 / 2026` [D-CORE: Incentivizing Task Decomposition in Large Reasoning Models for Complex Tool Use](https://proceedings.mlr.press/v306/xu26bn.html)<br />
   D-CORE 先通过自蒸馏强化子任务分解，再用多样性相关 RL 改善复杂工具推理。

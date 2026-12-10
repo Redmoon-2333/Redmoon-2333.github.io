@@ -201,7 +201,7 @@ q_learning_new = old_q + alpha * (q_learning_target - old_q)
 sarsa_new      = old_q + alpha * (sarsa_target - old_q)
 ```
 
-两个算法的全部差别就是 target 那一行：`max(next_q)` 还是 `next_q[actual_next_action]`。更新公式、学习率、旧估计完全相同，结果却一个往上推到 $0.51$、一个往下压到 $0.24$。
+沿着同一条经历比较，差别落在下一格的分数。Q-learning 按最好动作估算，目标是 $-0.1+0.9\times0.8=0.62$；SARSA 按接下来实际选择的探索动作估算，目标是 $-0.1+0.9\times0.2=0.08$。旧值 $0.4$ 分别向两个目标移动一半，得到 $0.51$ 和 $0.24$。把 `actual_next_action` 改为 `0`，也就是恰好采到最大值所在的动作，这一次的两个更新就相同。
 
 ### 4.4 悬崖环境：`step()` 定义了全部规则
 

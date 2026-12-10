@@ -21,7 +21,7 @@ reading_next:
 
 ## 不完美验证器与 RLVR（8项）
 
-对照判题器给出的分与任务定义下的正确性；两者不一致时，先找错判的条件。
+先读 [L10：代理分与精确分](https://arxiv.org/html/2611.21538v1)，挑一个模型回答，跟踪两套评分规则分别接受了什么。再读 [L09：错误能否跨题复用](https://arxiv.org/abs/2611.13218v1)，把「单题怎样判错」和「多少道题接受同一种错答」记成两列。前一篇提供精确参照，后一篇改变错答的共享范围；对照实验时，两列不要混成同一个误判率。
 
 - `L09 / 2026` [Wrong the Same Way: Cross-Prompt Sharing Both Suppresses and Amplifies Reward Hacking in RLVR](https://arxiv.org/abs/2611.13218v1)<br />
   共享参数对跨题错误接受的抑制与放大；可控小模型机制，详见 P4/P5。

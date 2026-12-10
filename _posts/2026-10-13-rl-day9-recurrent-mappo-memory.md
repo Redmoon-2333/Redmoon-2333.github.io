@@ -184,6 +184,8 @@ class LocalActor(nn.Module):
 
 这里 `hidden_size=16`。GRU 输入 `own_obs` 为 `[B,T,3]`，输出 `features` 为 `[B,T,16]`，动作得分为 `[B,T,3]`。单层 GRU 的 hidden 为 `[1,B,16]`；`batch_first=True` 改变输入输出的顺序，不改变 hidden 的顺序。[2]
 
+给四步从 `0` 到 `3` 编号。第一步用零初值和 `own_obs[:, 0]` 算出 $h_0$，第二步读 $h_0$ 和 `own_obs[:, 1]` 算出 $h_1$，到门前的得分取自 $h_3$。一次把 `[B,4,3]` 交给 GRU，`features[:, 0]` 到 `features[:, 3]` 就是这一串输出。重放一局时，先读对顺序，再在相应的时间位置比较动作概率。
+
 如果每个时间步都这样写：
 
 ```python

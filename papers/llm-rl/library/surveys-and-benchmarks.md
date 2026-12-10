@@ -18,7 +18,7 @@ reading_prev:
 
 ## 直接 LLM＋RL 的综述与基准（2项）
 
-这组入口先列系统和任务，再追溯各自的原论文。
+要选多轮训练基准，先打开 [LMRL Gym（U026）](https://proceedings.mlr.press/v267/abdulhai25a.html)，挑一个环境，写下模型每轮看到什么、可以做什么、什么时候得分。要找可比的通信方法，从 [Five Ws 综述（U054）](https://arxiv.org/abs/2602.11583v1) 按消息的发送者、接收者和时机筛选，再回到原论文核对任务。综述帮你选方法，基准帮你判断能不能测到要问的行为。
 
 - `U146 / 2026` [A Survey on Reinforcement Learning Optimization Methods for Multi-Agent Collaboration of Large Language Models](https://doi.org/10.54254/2755-2721/2026.36623)<br />
   按个体奖励微调、联合奖励微调和推理期交互三类组织多语言模型协作研究。

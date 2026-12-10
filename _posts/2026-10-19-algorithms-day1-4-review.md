@@ -12,7 +12,7 @@ excerpt: 从 O、o、Ω、ω、Θ 的含义开始，逐题解析九组课后作�
 math: true
 ---
 
-原题取自 Day2–Day4 课件末尾的 Homework，共九组；Day1 末尾的趣味挑战不计入作业。各题依次给出答案、关键推导和可复用的解题方法。
+看到 $n=O(n^2)$ 和 $n=o(n^2)$，先别把它们当成一道单选题。前一句给出上界，后一句还指出两者有严格的增长差距，所以可以同时成立。先用这组关系读懂五种符号，再看 Day2–Day4 课件末尾的九组作业，练习把符号用到递推式、排序和正确性证明中。Day1 末尾另列趣味挑战，不计入这九组。
 
 [14 页 A4 精讲复习页（含前置知识）](/assets/attach/algorithms-review-1-4/review-a4.pdf) · [作业详解 PDF（含第 13-24 组逐步比较）](/assets/attach/algorithms-review-1-4/review-guide.pdf) · [完整复习讲义（Markdown）](/assets/attach/algorithms-review-1-4/review-chapter.md) · [闭卷题册](/assets/attach/algorithms-review-1-4/review-questions.md) · [配套 Python 算法](/assets/attach/algorithms-review-1-4/review-algorithms.py)
 

@@ -21,7 +21,7 @@ reading_next:
 
 ## 小控制器编排冻结 LLM（13项）
 
-先分清控制器决定调用什么，还是语言模型自己也接受参数更新。
+先画一条调用链，在发生参数更新的地方作记号。读 [RL-Focal（U010）](https://proceedings.mlr.press/v306/tekin26a.html) 时，分别跟踪「挑哪几个模型」和「收到回答后怎么融合」；换到 [Privacy-R1（U028）](https://aclanthology.org/2026.acl-long.2130/)，看决策单位怎样变成一段文本，比较本地与远端分派的任务效用和隐私代价。两个方案都有路由，比较时先说明各自发出去的是什么。
 
 - `U010 / 2026` [Dynamic Optimizations of LLM Ensembles with Two-Stage Reinforcement Learning Agents](https://proceedings.mlr.press/v306/tekin26a.html)<br />
   RL-Focal 将模型子集选择与回答融合分为两个 RL 决策阶段，并考虑错误多样性。

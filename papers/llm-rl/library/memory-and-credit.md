@@ -21,7 +21,7 @@ reading_next:
 
 ## 长程记忆与信用（23项）
 
-先看记忆允许保留几条旧信息，再看摘要、执行与来源选择各收到什么信号。
+给每篇画三格：旧信息放到哪里、下一轮模型实际读到什么、任务结束后哪些动作收到反馈。[CompactionRL（L01）](https://arxiv.org/abs/2607.05378v2)可从「压成一段摘要后继续执行」读起；到 [ECHO（L02）](https://arxiv.org/html/2606.31650)，顺着一条来源编号看它如何重建上下文并分配信用。最后读 [Supersede（L03）](https://arxiv.org/abs/2606.27472)：当一条事实被更新，检查笔记保留的是当前值还是旧值。
 
 - `L01 / 2026` [CompactionRL: Reinforcement Learning with Context Compaction for Long-Horizon Agents](https://arxiv.org/abs/2607.05378v2)<br />
   执行与摘要联合训练；PPO、Critic、跨段优势，详见 P6。

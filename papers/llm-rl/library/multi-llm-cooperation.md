@@ -21,7 +21,7 @@ reading_next:
 
 ## 多 LLM 协作训练（25项）
 
-比较角色交换信息的顺序、各自得到的分数，以及训练时谁能看见全局记录。
+把一轮互动画成「谁先答、谁能看到回答、谁给分、谁更新」四步。在 [Co-RL（U061）](https://arxiv.org/abs/2608.17253v3) 里跟着一个成员走，看看队友的输出怎样成为它的训练信号；读 [The Value of Variance（U020）](https://proceedings.mlr.press/v306/tang26n.html) 时，另记三层不确定性各在哪里测量、如何进入辩论策略的优化。同样是多个模型参加，一篇要读清队友怎样评分，另一篇要读清怎样识别并缓解辩论失灵。
 
 - `U020 / 2026` [The Value of Variance: Mitigating Debate Collapse in Multi-Agent Systems via Uncertainty-Driven Policy Optimization](https://proceedings.mlr.press/v306/tang26n.html)<br />
   从成员内部、成员之间和系统输出三个层次刻画不确定性，并用于策略优化。
