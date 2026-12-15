@@ -80,6 +80,10 @@ items:
     title: AI 前沿
     section: notes
     url: /notes/ai-frontiers/
+  - id: everyday-techniques
+    title: 平凡技艺
+    section: notes
+    url: /notes/everyday-techniques/
   - id: llm-rl-practice
     title: LLM 与强化学习
     section: practice
