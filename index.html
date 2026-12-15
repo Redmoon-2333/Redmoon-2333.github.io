@@ -1,40 +1,67 @@
 ---
 layout: default
 ---
-<section class="hero">
-  <p class="eyebrow mono rise" style="--d:0s">∇ TRAINING LOG · EST. 2026</p>
-  <h1 class="hero-title rise" style="--d:.06s">我走过的漫漫长路</h1>
-  <p class="lede rise" style="--d:.12s">一名华东师范大学的学生在软件工程领域的苦苦挣扎……</p>
-  <div class="log mono rise" style="--d:.18s" aria-label="训练日志">
-    <span class="log-prompt">$</span> <span id="log-text"></span><span class="log-caret" aria-hidden="true"></span>
+<section class="hero intro">
+  <div class="intro-copy">
+    <p class="eyebrow mono">Training log <span aria-hidden="true">/</span> EST. 2026</p>
+    <h1 class="hero-title">我走过的漫漫长路</h1>
+    <p class="lede">一名华东师范大学的学生在软件工程领域的苦苦挣扎……</p>
+    <div class="log mono" aria-label="训练日志">
+      <span class="log-prompt" aria-hidden="true">$</span>
+      <span><span id="log-text">loss ↓ · curiosity ↑</span><span class="log-caret" aria-hidden="true"></span></span>
+      <button type="button" class="log-toggle" aria-label="暂停日志动画" hidden></button>
+    </div>
   </div>
+  {% include landscape.svg %}
 </section>
 
-{% assign recent = site.posts | slice: 0, 8 %}
-<section class="feed">
-  <div class="section-head rise">
-    <h2 class="mono">近期 checkpoint</h2>
-    <a class="more mono" href="{{ '/archive/' | relative_url }}">全部文章 →</a>
-  </div>
+<div class="resume" data-resume hidden>
+  <a data-resume-link><span>继续阅读</span><strong></strong></a>
+  <button type="button" aria-label="清除阅读记录" title="清除阅读记录">×</button>
+</div>
 
-  {% if recent.size > 0 %}
+{% include trails.html %}
+
+<div class="journal-grid">
+  <section class="feed" aria-labelledby="recent-title">
+    <div class="section-head">
+      <h2 id="recent-title">最近更新</h2>
+      <a class="more" href="{{ '/archive/' | relative_url }}">全部 {{ site.posts.size }} 篇 <span aria-hidden="true">↗</span></a>
+    </div>
     <ol class="post-list">
-      {% for post in recent %}
-      <li class="post-item reveal-on-scroll">
+      {% for post in site.posts limit:8 %}
+      <li class="post-item">
         <a href="{{ post.url | relative_url }}">
           <p class="eyebrow mono">
-            {% assign cat = post.categories | first %}{% if cat %}<span class="cat">{{ cat }}</span> · {% endif %}
+            <span class="cat">{{ post.categories | first }}</span>
             {% include topic-label.html post=post %}
             <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
-            {% if post.tags != empty %}· {% for t in post.tags limit:3 %}<span>{{ t }}</span>{% unless forloop.last %} / {% endunless %}{% endfor %}{% endif %}
           </p>
-          <h3 class="post-item-title">{{ post.title }}</h3>
-          {% if post.excerpt and post.excerpt != '' %}<p class="excerpt">{{ post.excerpt | strip_html | truncate: 96 }}</p>{% endif %}
+          <h3 class="post-item-title">{{ post.title | escape }}</h3>
+          {% if post.excerpt and post.excerpt != '' %}<p class="excerpt">{{ post.excerpt | strip_html | truncate: 96 | escape }}</p>{% endif %}
         </a>
       </li>
+      {% else %}
+      <li class="empty">还没有文章。</li>
       {% endfor %}
     </ol>
-  {% else %}
-    <p class="empty mono">还没有 checkpoint。第一篇正在训练中。</p>
-  {% endif %}
-</section>
+    <a class="more feed-more" href="{{ '/archive/' | relative_url }}">浏览全部文章 <span aria-hidden="true">→</span></a>
+  </section>
+
+  <nav class="directory" aria-label="专题索引">
+    <div class="section-head">
+      <h2>专题索引</h2>
+      <span class="mono dim">{{ site.data.topics.items.size }} 个专题</span>
+    </div>
+    {% for group in site.data.topics.sections %}
+    {% assign entries = site.data.topics.items | where: 'section', group.id %}
+    <section>
+      <h3><a href="{{ group.url | relative_url }}">{{ group.category }} <span aria-hidden="true">↗</span></a></h3>
+      {% for entry in entries %}
+      {% assign tally = site.posts | where: 'topic', entry.id | size %}
+      <a class="directory-link" href="{{ entry.url | relative_url }}">{{ entry.title }}<span class="mono">{{ tally }}<span class="sr-only">篇</span></span></a>
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </nav>
+</div>

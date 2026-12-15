@@ -3,29 +3,78 @@ layout: default
 title: 全部文章
 permalink: /archive/
 ---
-<h1 class="page-title rise">{{ page.title }}</h1>
-
-<nav class="archive-topics mono rise" style="--d:.05s" aria-label="专题目录">
-  {% for topic in site.data.topics.items %}<a href="{{ topic.url | relative_url }}">{{ topic.title }}</a>{% endfor %}
-</nav>
-
-{% assign year_prev = "" %}
-{% for post in site.posts %}
-{% assign y = post.date | date: "%Y" %}
-{% if y != year_prev %}
-{% unless forloop.first %}</ol>{% endunless %}
-<h2 class="year mono rise">{{ y }}</h2>
-<ol class="post-list">
-{% assign year_prev = y %}
-{% endif %}
-<li class="post-item reveal-on-scroll">
-  <a href="{{ post.url | relative_url }}">
-    <p class="eyebrow mono"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>{% if post.tags != empty %} · {% for t in post.tags %}<span>#{{ t }}</span> {% endfor %}{% endif %}</p>
-    <h3 class="post-item-title">{{ post.title }}</h3>
-    <p class="mono dim">{% include topic-label.html post=post %}</p>
-  </a>
-</li>
-{% else %}
-<p class="empty mono">还没有文章。在 _posts/ 里放入你的第一篇 Markdown 即可。</p>
+<header class="catalog-title">
+  <h1 class="page-title">{{ page.title }}</h1>
+  <span class="mono dim">{{ site.posts.size }} 篇 · {{ site.data.topics.items.size }} 个专题</span>
+</header>
+{% if site.posts.size > 0 %}
+<div id="archive-search" class="archive-search">
+  <form role="search" action="{{ '/archive/' | relative_url }}" hidden>
+    <label class="query">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+      </svg>
+      <span class="sr-only">搜索标题、标签、专题和摘要</span>
+      <input type="search" name="q" placeholder="搜索标题、标签、专题或摘要" autocomplete="off">
+    </label>
+    <select name="section" aria-label="按栏目筛选">
+      <option value="">全部栏目</option>
+      {% for group in site.data.topics.sections %}
+      <option value="{{ group.id }}">{{ group.category }}</option>
+      {% endfor %}
+    </select>
+    <select name="topic" aria-label="按专题筛选">
+      <option value="">全部专题</option>
+      {% for group in site.data.topics.sections %}
+      {% assign topics = site.data.topics.items | where: 'section', group.id %}
+      <optgroup label="{{ group.title }}" data-section="{{ group.id }}">
+        {% for topic in topics %}
+        <option value="{{ topic.id }}">{{ topic.title }}</option>
+        {% endfor %}
+      </optgroup>
+      {% endfor %}
+    </select>
+  </form>
+  <div class="search-meta" hidden>
+    <span role="status" aria-live="polite" aria-atomic="true"></span>
+    <button type="button" data-clear hidden>清除筛选</button>
+  </div>
+  <details class="archive-directory">
+    <summary>按专题浏览</summary>
+    <nav class="archive-topics" aria-label="专题目录">
+      {% for group in site.data.topics.sections %}
+      {% assign topics = site.data.topics.items | where: 'section', group.id %}
+      <div>
+        <strong>{{ group.category }}</strong>
+        {% for topic in topics %}
+        <a href="{{ topic.url | relative_url }}">{{ topic.title }}</a>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </nav>
+  </details>
+</div>
+<p class="empty" data-no-results hidden>没有匹配的文章。试试更短的关键词，或清除筛选。</p>
+{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in years %}
+<section class="archive-year">
+  <h2 class="year">{{ year.name }}</h2>
+  <ol class="post-list">
+    {% for post in year.items %}
+    {% assign item_topic = site.data.topics.items | where: 'id', post.topic | first %}
+    <li class="post-item" data-section="{{ item_topic.section }}" data-topic="{{ post.topic }}" data-search="{{ post.categories | first | escape }} {{ post.excerpt | strip_html | strip_newlines | escape }}">
+      <a href="{{ post.url | relative_url }}">
+        <time class="mono" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%m-%d" }}</time>
+        <div>
+          <h3 class="post-item-title">{{ post.title | escape }}</h3>
+          <p class="archive-meta"><span>{{ item_topic.title }}</span>{% for tag in post.tags %}<span>#{{ tag | escape }}</span>{% endfor %}</p>
+        </div>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
 {% endfor %}
-{% if site.posts.size > 0 %}</ol>{% endif %}
+{% else %}
+<p class="empty">还没有文章。</p>
+{% endif %}

@@ -1,29 +1,49 @@
 ---
 layout: default
 ---
-<article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+<article class="post" data-url="{{ page.url | relative_url | escape }}" itemscope itemtype="https://schema.org/BlogPosting">
   <header class="post-header rise" style="--d:.02s">
     {% assign topic = site.data.topics.items | where: 'id', page.topic | first %}
     {% assign section = site.data.topics.sections | where: 'id', topic.section | first %}
     <nav class="breadcrumbs mono" aria-label="面包屑">
       <a href="{{ section.url | relative_url }}">{{ section.title }}</a><span aria-hidden="true">/</span>
-      <a href="{{ topic.url | relative_url }}">{{ topic.title }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ page.title }}</span>
+      <a href="{{ topic.url | relative_url }}">{{ topic.title }}</a><span aria-hidden="true">/</span><span aria-current="page">正文</span>
     </nav>
     <p class="eyebrow mono">
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y-%m-%d' }}</time>
       {% if page.tags and page.tags != empty %}· {% for t in page.tags %}<span class="tag">{{ t }}</span>{% unless forloop.last %} / {% endunless %}{% endfor %}{% endif %}
     </p>
-    <h1 class="post-title" itemprop="headline">{{ page.title }}</h1>
+    <h1 class="post-title" itemprop="headline">{{ page.title | escape }}</h1>
+    {%- capture route_nav -%}
+    {%- for trail in site.data.trails -%}
+      {%- for step in trail.steps -%}
+        {%- if step.url == page.url -%}
+          {%- assign following = trail.steps[forloop.index] -%}
+          <nav class="trail-context" aria-label="学习路线">
+            <a href="{{ '/' | relative_url }}#trail-{{ trail.id }}">← {{ trail.title }} <span class="mono">{{ forloop.index }}/{{ trail.steps.size }}</span></a>
+            {%- if following -%}<a href="{{ following.url | relative_url }}">下一步：{{ following.title }} →</a>{%- else -%}<a href="{{ '/' | relative_url }}#learning-trails">选择其他路线 →</a>{%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+    {%- endcapture -%}
+    {{ route_nav }}
   </header>
   <div class="prose rise" style="--d:.08s" itemprop="articleBody">
     {{ content }}
   </div>
   <footer class="post-foot rise" style="--d:.12s">
+    {{ route_nav }}
     {% if page.reading_prev or page.reading_next %}
-    {% if page.reading_prev %}<a class="back mono" href="{{ page.reading_prev.url | relative_url }}">← 阅读顺序 · {{ page.reading_prev.title }}</a>{% endif %}
-    {% if page.reading_next %}<a class="back mono" href="{{ page.reading_next.url | relative_url }}">阅读顺序 · {{ page.reading_next.title }} →</a>{% endif %}
-    {% elsif topic.order_by == 'series_order' %}
-    {% assign series_posts = site.posts | where: 'topic', topic.id | sort: 'series_order' %}
+    {% if page.reading_prev %}<a class="back mono" href="{{ page.reading_prev.url | relative_url }}">← 系列顺序 · {{ page.reading_prev.title }}</a>{% endif %}
+    {% if page.reading_next %}<a class="back mono" href="{{ page.reading_next.url | relative_url }}">系列顺序 · {{ page.reading_next.title }} →</a>{% endif %}
+    {% elsif topic.order_by == 'series_order' or page.lesson_day %}
+    {% assign series_posts = site.posts | where: 'topic', topic.id %}
+    {% if topic.order_by == 'series_order' %}
+      {% assign series_posts = series_posts | sort: 'series_order' %}
+    {% else %}
+      {% assign series_posts = series_posts | sort: 'date' %}
+    {% endif %}
     {% for sp in series_posts %}
       {% if sp.url == page.url %}
         {% unless forloop.first %}
@@ -36,9 +56,10 @@ layout: default
         {% endunless %}
       {% endif %}
     {% endfor %}
-    {% if prev_post %}<a class="back mono" href="{{ prev_post.url | relative_url }}">← {% if prev_post.series_label %}{{ prev_post.series_label }}{% else %}第 {{ prev_post.series_order }} 章{% endif %} · {{ prev_post.title }}</a>{% endif %}
-    {% if next_post %}<a class="back mono" href="{{ next_post.url | relative_url }}">{% if next_post.series_label %}{{ next_post.series_label }}{% else %}第 {{ next_post.series_order }} 章{% endif %} · {{ next_post.title }} →</a>{% endif %}
+    {% if prev_post %}<a class="back mono" href="{{ prev_post.url | relative_url }}">← 同专题上一篇 · {{ prev_post.title | escape }}</a>{% endif %}
+    {% if next_post %}<a class="back mono" href="{{ next_post.url | relative_url }}">同专题下一篇 · {{ next_post.title | escape }} →</a>{% endif %}
     {% endif %}
+    <a class="back mono" href="#main">↑ 回到顶部</a>
     <a class="back mono" href="{{ topic.url | relative_url }}">返回{{ topic.title }}</a>
     <a class="back mono" href="{{ '/archive/' | relative_url }}">← 返回全部文章</a>
   </footer>

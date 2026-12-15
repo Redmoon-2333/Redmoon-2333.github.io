@@ -11,26 +11,39 @@ layout: default
 <nav class="breadcrumbs mono" aria-label="面包屑">
   <a href="{{ section.url | relative_url }}">{{ section.title }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ topic.title }}</span>
 </nav>
-<h1 class="page-title rise">{{ topic.title }}</h1>
-{% unless content == blank %}
-<div class="prose rise">{{ content }}</div>
+<h1 class="page-title">{{ topic.title }}</h1>
+{% assign intro = content | strip %}
+{% unless intro == empty %}
+{% if posts.size > 0 %}<a class="more skip-intro" href="#topic-posts">跳到 {{ posts.size }} 篇文章 ↓</a>{% endif %}
+<div class="prose topic-description">{{ content }}</div>
 {% endunless %}
-<p class="mono dim">{{ posts.size }} 篇</p>
 {% if posts.size > 0 %}
-<ol class="post-list">
+<div class="topic-tools" id="topic-posts">
+  <p class="mono dim">{{ posts.size }} 篇{% if topic.order_by == 'series_order' %} · 按系列顺序{% endif %}</p>
+  {% if posts.size > 1 and topic.order_by != 'series_order' %}
+  <select aria-label="文章排序" data-sort hidden>
+    <option value="recent">最新在前</option>
+    <option value="first">从早到晚</option>
+  </select>
+  {% endif %}
+</div>
+<ol class="post-list topic-posts">
   {% for post in posts %}
-  <li class="post-item reveal-on-scroll">
+  <li class="post-item">
     <a href="{{ post.url | relative_url }}">
       <p class="eyebrow mono">
-        {% if topic.order_by == 'series_order' %}<span>{% if post.series_label %}{{ post.series_label }}{% else %}第 {{ post.series_order }} 章{% endif %}</span>{% else %}<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>{% if post.lesson_day %}<span>Day {{ post.lesson_day }}</span>{% endif %}{% endif %}
+        {% if topic.order_by == 'series_order' %}
+          <span class="cat">{% if post.series_label %}{{ post.series_label }}{% else %}第 {{ post.series_order }} 章{% endif %}</span>
+        {% elsif post.lesson_day %}<span class="cat">Day {{ post.lesson_day }}</span>{% endif %}
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
       </p>
-      <h2 class="post-item-title">{{ post.title }}</h2>
-      {% if post.excerpt %}<p class="excerpt">{{ post.excerpt | strip_html | truncate: 96 }}</p>{% endif %}
+      <h2 class="post-item-title">{{ post.title | escape }}</h2>
+      {% if post.excerpt %}<p class="excerpt">{{ post.excerpt | strip_html | truncate: 96 | escape }}</p>{% endif %}
     </a>
   </li>
   {% endfor %}
 </ol>
 {% else %}
-<p class="empty mono">暂无文章。</p>
+<p class="empty">暂无文章。</p>
 {% endif %}
-<p class="post-foot"><a class="back mono" href="{{ section.url | relative_url }}">返回{{ section.title }}</a></p>
+<p class="post-foot"><a class="back mono" href="{{ section.url | relative_url }}">← 返回{{ section.title }}</a></p>

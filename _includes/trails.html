@@ -1,0 +1,27 @@
+<section id="learning-trails" class="trails" aria-labelledby="trails-heading" data-trails>
+  <div class="trails-head">
+    <h2 id="trails-heading">LLM 学习路线</h2>
+    <div class="trail-tabs" role="tablist" aria-label="选择学习路线" hidden>
+      {% for trail in site.data.trails %}
+      <button type="button" id="tab-{{ trail.id }}" role="tab" aria-controls="trail-{{ trail.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ trail.title }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  {% for trail in site.data.trails %}
+  <div id="trail-{{ trail.id }}" class="trail-panel">
+    <h3 class="trail-name">{{ trail.title }}</h3>
+    <p class="trail-intro">{{ trail.intro }}</p>
+    <ol class="trail-list">
+      {% for step in trail.steps %}
+      <li>
+        <a href="{{ step.url | relative_url }}">
+          <span class="trail-no mono" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <strong>{{ step.title }}</strong>
+          <span class="trail-note">{{ step.note }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endfor %}
+</section>

@@ -1,0 +1,49 @@
+# 首页精选导读。使用已发布文章的固定链接，标题、栏目与专题仍由文章本身提供。
+- id: foundations
+  title: 原理入门
+  intro: 从「预测下一个词」读起，先理解模型在做什么，不用写代码。
+  steps:
+    - title: 语言模型
+      note: 一句话的概率怎么算？
+      url: /2026/10/01/llm-principles-day1/
+    - title: 注意力机制
+      note: 词与词之间如何传递信息？
+      url: /2026/08/26/attention-is-all-you-need/
+    - title: GPT 的演进
+      note: 从微调到上下文学习
+      url: /2026/08/31/gpt1-to-gpt3-evolution/
+    - title: 训练成本
+      note: 估算算力与显存开销
+      url: /2026/09/23/cs336-day1-3-tokenizer-systems-architectures/
+- id: build
+  title: 手写 GPT
+  intro: 适合熟悉 Python 和基础张量运算的读者。用一个个小模型，搭出能续写文本的 GPT。
+  steps:
+    - title: 自动求导
+      note: 手写 micrograd 计算图
+      url: /2026/08/26/micrograd-autograd/
+    - title: 二元语言模型
+      note: 从统计字符到训练参数
+      url: /2026/08/27/makemore-bigram/
+    - title: 词向量与 MLP
+      note: 用上下文预测下一个字符
+      url: /2026/08/28/bengio-mlp-char/
+    - title: 拼出 GPT
+      note: 实现因果掩码和自注意力
+      url: /2026/09/17/makemore-gpt-attention/
+- id: rl
+  title: 强化学习
+  intro: 先了解概率和梯度下降，再沿着「动作、奖励、更新」这条线读到大模型后训练。
+  steps:
+    - title: 奖励与回报
+      note: 手算一次 Q 表更新
+      url: /2026/09/29/rl-day1-tabular-learning/
+    - title: Actor–Critic
+      note: 谁做决策，谁评价动作？
+      url: /2026/09/29/rl-day3-actor-critic/
+    - title: PPO 训练
+      note: 一批经历如何多轮更新？
+      url: /2026/10/07/rl-day5-ppo-training/
+    - title: 大模型后训练
+      note: 从 token 概率到 GRPO
+      url: /2026/11/23/llm-rl-p2-policy-optimization/
